@@ -60,7 +60,17 @@ module.exports = grammar({
 
     // `scheme://…`. The format can't tell `https://example.com` from a tag
     // with a value starting with `//`, so anything written like a URL is one.
-    url: (_) => token(prec(URL, /[A-Za-z][A-Za-z0-9+.\-]*:\/\/\S*/)),
+    //
+    // A parenthesis belongs to the URL only in a balanced pair, so
+    // `(see https://example.com/a)` leaves the `)` out but
+    // `https://en.wikipedia.org/wiki/Foo_(bar)` keeps it. A stray `)` stops
+    // the URL, and since the URL outranks a word or tag, the lexer ends it
+    // there instead of taking the longer word.
+    url: (_) => token(prec(URL, seq(
+      /[A-Za-z][A-Za-z0-9+.\-]*:\/\//,
+      repeat(choice(/[^\s()]/, /\([^\s()]*\)/)),
+      optional(/\([^\s()]*/),
+    ))),
 
     _word: (_) => token(prec(PLAIN, /\S+/)),
   },

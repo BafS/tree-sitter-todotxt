@@ -12,6 +12,23 @@ Read https://example.com/post later, mount share://mnt/server
     (url)))
 
 ================================================================================
+A closing parenthesis ends a URL unless it closes one in the URL
+================================================================================
+
+(B) Add pairing links (like http://172.22.22.215:3773/pair#token=H8ASYUYHPC5Q)
+Read https://en.wikipedia.org/wiki/Foo_(bar) and http://x.org/(a
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (task
+    (priority)
+    (url))
+  (task
+    (url)
+    (url)))
+
+================================================================================
 An email address is a word, not a context
 ================================================================================
 
